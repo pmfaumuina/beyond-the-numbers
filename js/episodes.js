@@ -190,7 +190,7 @@ window.EPISODES = [
       journal: "The Lancet Digital Health, 3(8), e526–e533",
       url: "https://doi.org/10.1016/S2589-7500(21)00118-7"
     },
-    audio: "audio/episode-5.mp3",
+    audio: "audio/episode-5.m4a",
     image: "assets/episode-5.svg",
     transcript: ""
   },
