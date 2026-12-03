@@ -14,7 +14,7 @@ css/styles.css      All styles; colors live at the top as CSS variables
 js/episodes.js      Episode + topic data: the single source of truth
 js/main.js          Player, modal, filters, animations, accessibility toolbar
 js/fx.js            Decorative effects: hero particles, floating medical icons, card glow
-audio/              Put your MP3s here (see audio/README.txt)
+audio/              Episode audio + trailer.m4a (see audio/README.txt)
 assets/             SVG illustrations, favicon; put photos here too
 ```
 
@@ -98,3 +98,7 @@ Edit the variables at the top of `css/styles.css`:
 ---
 
 *This podcast is for educational purposes only and is not medical advice. Always consult a qualified healthcare professional about your care.*
+
+## Trailer
+
+The "Listen to the Trailer" button at the top of the page plays `audio/trailer.m4a` in the bottom player. To change it, replace that file (keep the name), or point `window.TRAILER.audio` at the end of `js/episodes.js` to a new file. Playing the trailer never overwrites a listener's saved place in an episode.

@@ -293,7 +293,11 @@
   if (SPEEDS.indexOf(saved.speed) > -1) audio.playbackRate = audio.defaultPlaybackRate = saved.speed;
   updateSpeedUI(); updateVolumeUI();
 
-  function currentEp() { return EPISODES[state.index] || null; }
+  /* The trailer plays in the same player under a sentinel index (not a card) */
+  var TRAILER_INDEX = 999;
+  function epAt(i) { return i === TRAILER_INDEX ? (window.TRAILER || null) : EPISODES[i]; }
+  function isTrailer(ep) { return !!ep && ep === window.TRAILER; }
+  function currentEp() { return epAt(state.index) || null; }
   function indexOfId(id) {
     for (var i = 0; i < EPISODES.length; i++) if (EPISODES[i].id === id) return i;
     return -1;
@@ -304,6 +308,7 @@
     if (!force && now - state.lastSave < 4000) return;
     state.lastSave = now;
     var ep = currentEp();
+    if (isTrailer(ep)) ep = null; // never replace the saved episode position with the trailer
     storeSet(STORE_PLAYER, {
       id: ep ? ep.id : saved.id,
       time: ep ? Math.floor(audio.currentTime || 0) : saved.time,
@@ -337,7 +342,7 @@
 
   /* Load an episode into the player (does not play) */
   function loadEpisode(index, startAt) {
-    var ep = EPISODES[index];
+    var ep = epAt(index);
     if (!ep) return;
     state.index = index;
     audio.src = ep.audio;
@@ -348,10 +353,11 @@
         if (startAt < audio.duration - 5) audio.currentTime = startAt;
       });
     }
-    var t = topicById(ep.topic);
+    var t = isTrailer(ep) ? { gradient: "grad-violet", icon: "mic", label: "Trailer" } : topicById(ep.topic);
     els.title.textContent = ep.title;
     els.title.title = ep.title;
-    els.ep.textContent = "Episode " + ep.number + (ep.host ? " · Hosted by " + ep.host : " · " + t.label);
+    els.ep.textContent = isTrailer(ep) ? "Trailer · Beyond the Numbers"
+      : "Episode " + ep.number + (ep.host ? " · Hosted by " + ep.host : " · " + t.label);
     els.cover.className = "player-cover media " + t.gradient;
     els.cover.innerHTML = mediaSlot(ep.image, t.gradient, t.icon).replace(/^<div[^>]*>|<\/div>$/g, "");
     els.dur.textContent = ep.durationSeconds ? formatTime(ep.durationSeconds) : "—:—";
@@ -364,7 +370,7 @@
   /* Main entry point used by every play button on the page */
   function playEpisode(index, opts) {
     opts = opts || {};
-    var ep = EPISODES[index];
+    var ep = epAt(index);
     if (!ep) return;
 
     // Same episode: toggle
@@ -375,7 +381,7 @@
 
     var go = function (ok) {
       if (!ok) { comingSoon(ep); return; }
-      var resumeAt = (saved.id === ep.id && saved.time) ? saved.time : 0;
+      var resumeAt = (!isTrailer(ep) && saved.id === ep.id && saved.time) ? saved.time : 0;
       loadEpisode(index, resumeAt);
       showPlayer();
       doPlay();
@@ -385,7 +391,7 @@
   }
 
   function comingSoon(ep) {
-    toast("Episode " + ep.number + " is coming soon — audio not yet uploaded.", "warn");
+    toast(isTrailer(ep) ? "The trailer is coming soon." : "Episode " + ep.number + " is coming soon — audio not yet uploaded.", "warn");
   }
 
   function doPlay() {
@@ -405,8 +411,10 @@
   function step(dir) {
     if (state.index < 0) return;
     var n = EPISODES.length;
+    // From the trailer, "next" goes to the first episode and "previous" to the last
+    var base = state.index === TRAILER_INDEX ? (dir > 0 ? -1 : 0) : state.index;
     for (var k = 1; k <= n; k++) {
-      var i = (state.index + dir * k + n) % n;
+      var i = (base + dir * k + n) % n;
       if (EPISODES[i].available !== false) { playEpisode(i, { restart: true }); return; }
     }
     toast("No other episodes are available yet.", "warn");
@@ -426,6 +434,14 @@
     $$(".episode-card").forEach(function (card) {
       card.classList.toggle("is-playing", !!(ep && card.getAttribute("data-id") === ep.id && playing));
     });
+    $$('[data-action="trailer"]').forEach(function (btn) {
+      var on = isTrailer(ep) && playing;
+      btn.classList.toggle("is-playing", on);
+      var dot = $(".play-dot", btn);
+      if (dot) dot.innerHTML = icon(on ? "pause" : "play");
+      var label = $(".trailer-label", btn);
+      if (label) label.textContent = on ? "Pause the Trailer" : "Listen to the Trailer";
+    });
     els.play.innerHTML = icon(playing ? "pause" : "play");
     els.play.setAttribute("aria-label", playing ? "Pause" : "Play");
     player.classList.toggle("is-playing", playing);
@@ -437,7 +453,7 @@
     state.hasPlayed = true;
     syncButtons();
     var ep = currentEp();
-    if (ep) announce("Playing episode " + ep.number + ": " + ep.title);
+    if (ep) announce(isTrailer(ep) ? "Playing the trailer" : "Playing episode " + ep.number + ": " + ep.title);
     startViz();
   });
   audio.addEventListener("pause", function () {
@@ -448,9 +464,9 @@
   audio.addEventListener("ended", function () {
     syncButtons();
     var ep = currentEp();
-    if (ep) { saved.id = ep.id; saved.time = 0; }
+    if (ep && !isTrailer(ep)) { saved.id = ep.id; saved.time = 0; }
     savePlayerState(true);
-    announce("Episode finished");
+    announce(isTrailer(ep) ? "Trailer finished" : "Episode finished");
   });
   audio.addEventListener("loadedmetadata", function () {
     var ep = currentEp();
@@ -465,7 +481,7 @@
     els.cur.textContent = formatTime(c);
     if (isFinite(d) && d > 0) setProgress(c / d);
     var ep = currentEp();
-    if (ep) { saved.id = ep.id; saved.time = c; }
+    if (ep && !isTrailer(ep)) { saved.id = ep.id; saved.time = c; }
     savePlayerState(false);
     updatePositionState();
   });
@@ -582,7 +598,7 @@
     if (!action) return;
     var a = action.getAttribute("data-action");
     if (a === "trailer") {
-      playEpisode(0);
+      playEpisode(TRAILER_INDEX);
     } else if (a === "listen-latest") {
       closeMenu();
       // Nav "Listen Now" resumes where you left off; otherwise play the latest episode
@@ -633,7 +649,7 @@
       navigator.mediaSession.metadata = new MediaMetadata({
         title: ep.title,
         artist: ep.host ? "Hosted by " + ep.host + " · Beyond the Numbers" : "Beyond the Numbers",
-        album: "Episode " + ep.number,
+        album: isTrailer(ep) ? "Trailer" : "Episode " + ep.number,
         artwork: [{ src: art, sizes: "512x512", type: /\.svg$/i.test(ep.image) ? "image/svg+xml" : "image/jpeg" }]
       });
     } catch (e) { /* ignore */ }

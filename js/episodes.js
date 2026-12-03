@@ -261,3 +261,14 @@ window.EPISODES = [
     transcript: ""
   }
 ];
+
+/* Series trailer, played by the "Listen to the Trailer" button at the top of
+   the page. It uses the same bottom player but is not an episode card.
+   To replace it, swap audio/trailer.m4a (or change the path below). */
+window.TRAILER = {
+  id: "trailer",
+  title: "Official Trailer: Beyond the Numbers",
+  audio: "audio/trailer.m4a",
+  image: "assets/hero-1.svg",
+  duration: "—:—"
+};
