@@ -131,7 +131,7 @@ window.EPISODES = [
   {
     id: "episode-4",
     number: 4,
-    host: "Eliza Pierre",
+    host: "Umme Rooman",
     title: "My Body, Whose Data?",
     topic: "privacy",
     description:
