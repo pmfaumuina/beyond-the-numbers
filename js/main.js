@@ -449,6 +449,18 @@
   }
 
   /* Audio element events */
+  /* Series videos and the audio player never play at the same time */
+  var videos = $$(".video-card video");
+  videos.forEach(function (v) {
+    v.addEventListener("play", function () {
+      if (!audio.paused) audio.pause();
+      videos.forEach(function (o) { if (o !== v && !o.paused) o.pause(); });
+    });
+  });
+  audio.addEventListener("play", function () {
+    videos.forEach(function (v) { if (!v.paused) v.pause(); });
+  });
+
   audio.addEventListener("play", function () {
     state.hasPlayed = true;
     syncButtons();

@@ -297,6 +297,42 @@
         <!-- Cards are generated from js/episodes.js -->
         <div class="episode-grid" id="episode-grid"></div>
         <p class="filter-empty" id="filter-empty" hidden>No episodes in this topic yet.</p>
+
+        <!-- Series videos: each plays on its own (files in /video) -->
+        <div class="video-block" id="videos" aria-labelledby="videos-title">
+          <div class="video-head reveal">
+            <span class="eyebrow"><svg aria-hidden="true"><use href="#i-playcircle"/></svg> Watch</span>
+            <h3 id="videos-title" class="video-title-main">Series Videos</h3>
+          </div>
+          <div class="video-grid reveal-stagger">
+            <figure class="video-card">
+              <div class="video-frame">
+                <video controls playsinline preload="metadata" aria-label="Beyond the Numbers: Preview video">
+                  <source src="video/preview.mp4#t=0.5" type="video/mp4" />
+                  Your browser can't play this video. <a href="video/preview.mp4">Download it here</a>.
+                </video>
+              </div>
+              <figcaption>
+                <span class="video-tag">Preview</span>
+                <strong>Beyond the Numbers: Preview</strong>
+                <span class="video-meta"><svg aria-hidden="true"><use href="#i-clock"/></svg>1:13</span>
+              </figcaption>
+            </figure>
+            <figure class="video-card">
+              <div class="video-frame">
+                <video controls playsinline preload="metadata" aria-label="Beyond the Numbers: Summary video">
+                  <source src="video/summary.mp4#t=0.5" type="video/mp4" />
+                  Your browser can't play this video. <a href="video/summary.mp4">Download it here</a>.
+                </video>
+              </div>
+              <figcaption>
+                <span class="video-tag">Summary</span>
+                <strong>Beyond the Numbers: Summary</strong>
+                <span class="video-meta"><svg aria-hidden="true"><use href="#i-clock"/></svg>2:17</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
     </section>
 

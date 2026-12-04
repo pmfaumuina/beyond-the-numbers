@@ -1255,6 +1255,30 @@ html.motion-off .hero-visual > * { translate: none; }
   .med-float svg { opacity: .6; }
 }
 
+/* ---------- Series videos (Episodes section) ---------- */
+.video-block { margin-top: 64px; }
+.video-head { margin-bottom: 24px; }
+.video-title-main { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); font-weight: 800; margin: 0; }
+.video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.video-card {
+  margin: 0; display: flex; flex-direction: column; background: var(--white); border-radius: var(--radius-lg);
+  overflow: hidden; border: 1px solid rgba(14, 124, 134, .12); box-shadow: var(--shadow);
+  transition: box-shadow .35s var(--ease), border-color .35s;
+}
+.video-card:hover { box-shadow: var(--glow), var(--shadow-lg); border-color: rgba(34, 211, 238, .45); }
+.video-frame { margin: 12px 12px 0; border-radius: 18px; overflow: hidden; background: var(--night); aspect-ratio: 16 / 9; box-shadow: 0 0 0 1px rgba(125, 233, 255, .2); }
+.video-frame video { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--night); }
+.video-card figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 16px 22px 20px; }
+.video-card figcaption strong { flex-basis: 100%; order: 2; color: var(--ink); font-family: var(--font-head); font-size: 1.1rem; }
+.video-tag {
+  font-family: var(--font-tech); font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--primary-dark); background: var(--mint); padding: 5px 10px; border-radius: 8px;
+}
+.video-meta { display: inline-flex; align-items: center; gap: 6px; font-size: .88rem; font-weight: 600; color: var(--body); }
+.video-meta svg { width: 16px; height: 16px; }
+@media (max-width: 760px) { .video-grid { grid-template-columns: 1fr; } }
+html.a11y-high-contrast .video-card { border: 2px solid var(--ink); }
+
 /* ---------- Trusted Resources: episode sources ---------- */
 .source-list { max-width: 880px; margin: 0 auto; display: grid; gap: 14px; padding: 0; list-style: none; }
 .source-card {

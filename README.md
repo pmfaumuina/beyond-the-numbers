@@ -102,3 +102,7 @@ Edit the variables at the top of `css/styles.css`:
 ## Trailer
 
 The "Listen to the Trailer" button at the top of the page plays `audio/trailer.m4a` in the bottom player. To change it, replace that file (keep the name), or point `window.TRAILER.audio` at the end of `js/episodes.js` to a new file. Playing the trailer never overwrites a listener's saved place in an episode.
+
+## Series videos
+
+The "Series Videos" block at the bottom of the Episodes section plays `video/preview.mp4` and `video/summary.mp4`. To swap a video, replace the file (keep the name) and update its length label in `index.html` (search for `video-meta`). Starting a video pauses the audio player, and vice versa.
