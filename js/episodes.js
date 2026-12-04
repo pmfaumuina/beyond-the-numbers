@@ -85,11 +85,11 @@ window.EPISODES = [
     ],
     duration: "—:—",
     source: {
-      authors: "Ebekozien, O., Fantasia, K., Farrokhi, F., Sabharwal, A., & Kerr, D.",
-      year: "2024",
-      title: "Technology and health inequities in diabetes care: How do we widen access to underserved populations and utilize technology to improve outcomes for all?",
-      journal: "Diabetes, Obesity and Metabolism, 26(Suppl. 1), 3–13",
-      url: "https://doi.org/10.1111/dom.15470"
+      authors: "Maida, E., Caruso, P., Bonavita, S., Abbadessa, G., Miele, G., Longo, M., Scappaticcio, L., Ruocco, E., Trojsi, F., Esposito, K., Lavorgna, L., & Maiorino, M. I.",
+      year: "2025",
+      title: "Digital health in diabetes care: A narrative review from monitoring to the management of systemic and neurologic complications",
+      journal: "Journal of Clinical Medicine, 14(12), Article 4240",
+      url: "https://doi.org/10.3390/jcm14124240"
     },
     audio: "audio/episode-2.mp3",
     image: "assets/episode-2.svg",
@@ -150,13 +150,22 @@ window.EPISODES = [
       "Person living with Type 1 diabetes"
     ],
     duration: "—:—",
-    source: {
-      authors: "Lee, Y.-B., Kim, G., Jun, J. E., Park, H., Lee, W. J., Hwang, Y.-C., & Kim, J. H.",
-      year: "2023",
-      title: "An integrated digital health care platform for diabetes management with AI-based dietary management: 48-week results from a randomized controlled trial",
-      journal: "Diabetes Care, 46(5), 959–966",
-      url: "https://doi.org/10.2337/dc22-1929"
-    },
+    source: [
+      {
+        authors: "Lupton, D.",
+        year: "2016",
+        title: "The quantified self: A sociology of self-tracking",
+        publisher: "Polity Press",
+        url: "https://search.worldcat.org/search?q=The+quantified+self+a+sociology+of+self-tracking+Lupton"
+      },
+      {
+        authors: "World Health Organization",
+        year: "2021",
+        title: "Ethics and governance of artificial intelligence for health: WHO guidance",
+        publisher: "World Health Organization",
+        url: "https://www.who.int/publications/i/item/9789240029200"
+      }
+    ],
     audio: "audio/episode-4.mp3",
     image: "assets/episode-4.svg",
     transcript: ""
@@ -183,13 +192,22 @@ window.EPISODES = [
       "Older adult managing Type 2 diabetes"
     ],
     duration: "—:—",
-    source: {
-      authors: "Figueroa, C. A., Luo, T., Aguilera, A., & Lyles, C. R.",
-      year: "2021",
-      title: "The need for feminist intersectionality in digital health",
-      journal: "The Lancet Digital Health, 3(8), e526–e533",
-      url: "https://doi.org/10.1016/S2589-7500(21)00118-7"
-    },
+    source: [
+      {
+        authors: "Figueroa, C. A., Luo, T., Aguilera, A., & Lyles, C. R.",
+        year: "2021",
+        title: "The need for feminist intersectionality in digital health",
+        journal: "The Lancet Digital Health, 3(8), e526–e533",
+        url: "https://doi.org/10.1016/S2589-7500(21)00118-7"
+      },
+      {
+        authors: "Ebekozien, O., Fantasia, K., Farrokhi, F., Sabharwal, A., & Kerr, D.",
+        year: "2024",
+        title: "Technology and health inequities in diabetes care: How do we widen access to underserved populations and utilize technology to improve outcomes for all?",
+        journal: "Diabetes, Obesity and Metabolism, 26(Suppl. 1), 3–13",
+        url: "https://doi.org/10.1111/dom.15470"
+      }
+    ],
     audio: "audio/episode-5.m4a",
     image: "assets/episode-5.svg",
     transcript: ""

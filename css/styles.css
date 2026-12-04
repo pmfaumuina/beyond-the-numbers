@@ -1304,6 +1304,20 @@ html.a11y-high-contrast .video-card { border: 2px solid var(--ink); }
 .source-cite a { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; white-space: nowrap; }
 .source-cite a svg { width: 14px; height: 14px; }
 .source-cite.empty { color: var(--body); font-style: italic; }
+.source-cite + .source-cite { margin-top: 12px; }
+
+/* About: expandable full project description */
+.about-more {
+  margin: 4px 0 18px; background: var(--white); border: 1px solid var(--line);
+  border-radius: var(--radius-sm); padding: 0 16px;
+}
+.about-more summary {
+  cursor: pointer; padding: 12px 0; font-weight: 700; color: var(--primary);
+}
+.about-more summary:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; border-radius: 4px; }
+.about-more[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+.about-more-body p { font-size: .95rem; line-height: 1.65; }
+.about-more-body p:last-child { margin-bottom: 14px; }
 @media (max-width: 640px) {
   .source-card { flex-wrap: wrap; gap: 10px; padding: 18px; }
   .source-ep { min-width: 0; }

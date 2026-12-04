@@ -181,25 +181,47 @@
   }
 
   /* Episode source citation (APA style) with a link */
+  /* An episode's `source` may be one citation or a list of them.
+     Journal articles use `journal`; books and reports use `publisher`
+     (the title is then italic, APA style). */
+  function sourcesOf(ep) {
+    return !ep.source ? [] : Array.isArray(ep.source) ? ep.source : [ep.source];
+  }
+  function leadAuthor(s) {
+    var parts = s.authors.split(",");
+    return parts.length > 2 ? parts[0] + " et al." : parts[0];
+  }
+
   function sourceHTML(ep) {
-    var s = ep.source;
-    if (!s) return '<p class="source-cite empty">Source coming soon.</p>';
-    return (
-      '<p class="source-cite">' + escapeHTML(s.authors) + " (" + escapeHTML(s.year) + "). " +
-        escapeHTML(s.title) + (/[?.!]$/.test(s.title) ? " " : ". ") + "<em>" + escapeHTML(s.journal) + "</em>. " +
-        '<a href="' + escapeHTML(s.url) + '" target="_blank" rel="noopener noreferrer">Read the article' +
-        icon("external") + '<span class="sr-only"> (opens in a new tab)</span></a>' +
-      "</p>"
-    );
+    var list = sourcesOf(ep);
+    if (!list.length) return '<p class="source-cite empty">Source coming soon.</p>';
+    return list.map(function (s) {
+      var sep = /[?.!]$/.test(s.title) ? " " : ". ";
+      var body = s.publisher
+        ? "<em>" + escapeHTML(s.title) + "</em>" + sep +
+          (s.publisher === s.authors ? "" : escapeHTML(s.publisher) + ". ")
+        : escapeHTML(s.title) + sep + "<em>" + escapeHTML(s.journal) + "</em>. ";
+      return (
+        '<p class="source-cite">' + escapeHTML(s.authors) + " (" + escapeHTML(s.year) + "). " + body +
+          '<a href="' + escapeHTML(s.url) + '" target="_blank" rel="noopener noreferrer">' +
+          (s.publisher ? "View the source" : "Read the article") +
+          icon("external") + '<span class="sr-only"> (opens in a new tab)</span></a>' +
+        "</p>"
+      );
+    }).join("");
   }
 
   /* Trusted Resources: one easy-to-read card per episode source */
   function renderSources() {
     var list = $("#source-list");
     if (!list) return;
-    list.innerHTML = EPISODES.filter(function (ep) { return ep.source; }).map(function (ep) {
-      var s = ep.source, t = topicById(ep.topic);
-      var lead = s.authors.split(",")[0] + (s.authors.split(",").length > 2 ? " et al." : "");
+    var items = [];
+    EPISODES.forEach(function (ep) {
+      sourcesOf(ep).forEach(function (s) { items.push({ ep: ep, s: s }); });
+    });
+    list.innerHTML = items.map(function (it) {
+      var ep = it.ep, s = it.s, t = topicById(ep.topic);
+      var lead = leadAuthor(s);
       return (
         "<li>" +
           '<a class="source-card" href="' + escapeHTML(s.url) + '" target="_blank" rel="noopener noreferrer">' +
@@ -207,7 +229,7 @@
             '<span class="source-body">' +
               "<strong>" + escapeHTML(s.title) + "</strong>" +
               "<span>" + escapeHTML(lead) + " (" + escapeHTML(s.year) + ")</span>" +
-              "<em>" + escapeHTML(s.journal) + "</em>" +
+              "<em>" + escapeHTML(s.journal || s.publisher) + "</em>" +
               '<span class="source-topic">' + icon(t.icon) + escapeHTML(t.label) + "</span>" +
             "</span>" +
             icon("external", "r-ext") +
@@ -785,7 +807,7 @@
         "<h3>Voices in this episode</h3><ul class=\"guest-list\">" +
           ep.guests.map(function (g) { return "<li>" + icon("people") + escapeHTML(g) + "</li>"; }).join("") +
         "</ul>" +
-        "<h3>Source</h3>" + sourceHTML(ep) +
+        "<h3>" + (sourcesOf(ep).length > 1 ? "Sources" : "Source") + "</h3>" + sourceHTML(ep) +
         "<h3>Transcript</h3>" +
         '<div class="transcript' + (ep.transcript ? "" : " empty") + '" tabindex="0" aria-label="Transcript">' +
           (ep.transcript ? escapeHTML(ep.transcript) : "Transcript coming soon.") +
