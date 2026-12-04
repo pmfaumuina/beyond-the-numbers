@@ -25,7 +25,7 @@ window.TOPICS = [
   { id: "privacy",     label: "Privacy & Data",          icon: "shield", gradient: "grad-coral" },
   { id: "access",      label: "Access & Equity",         icon: "people", gradient: "grad-mint"  },
   { id: "connection",  label: "Human Connection",        icon: "heart",  gradient: "grad-rose"  },
-  { id: "future",      label: "The Future of Care",      icon: "spark",  gradient: "grad-violet" }
+  { id: "future",      label: "Choosing Health Apps",    icon: "check",  gradient: "grad-violet" }
 ];
 
 window.EPISODES = [
@@ -69,14 +69,14 @@ window.EPISODES = [
     title: "Which Tools Actually Help?",
     topic: "tools",
     description:
-      "CGMs, insulin pumps, and mobile health apps compared side by side. We look at which features make a real difference and how today's apps could work better together.",
+      "Comparing a medication reminder, a glucose-monitoring device, and a telehealth visit. Which tools are useful, and what are their costs, benefits, and limitations?",
     longDescription:
-      "There is no shortage of diabetes technology, but which tools genuinely make life easier? This episode compares continuous glucose monitors, insulin pumps, and mobile health apps, focusing on the features people say matter most: meal planning, nutrition tracking, medication reminders, and sharing data directly with care teams. We discuss what gets in the way, including devices that don't talk to each other, cluttered interfaces, and the extra work of logging, and share ideas for how existing apps could improve or integrate better.",
+      "This episode compares three tools people use to manage diabetes: a medication reminder app, a glucose-monitoring device, and a telehealth visit. We look at how each one helps with everyday diabetes management, what it costs, what it does well, and where it falls short. Finally, we ask which tools are most useful depending on a person's individual needs.",
     keyQuestions: [
-      "What practical differences do CGMs and insulin pumps make day to day?",
-      "Which app features (meal planning, nutrition tracking, reminders) are most useful?",
-      "How valuable is sharing data directly with a care team?",
-      "How could existing apps improve or integrate more smoothly?"
+      "Which tools are actually useful?",
+      "What are the costs, benefits, and limitations of medication reminder apps, glucose-monitoring devices, and telehealth visits?",
+      "How does each tool help with everyday diabetes management?",
+      "Which tools are most useful depending on individual needs?"
     ],
     guests: [
       "Endocrinologist",
@@ -102,14 +102,14 @@ window.EPISODES = [
     title: "How Is AI Currently Being Used for Diabetes Management?",
     topic: "ai",
     description:
-      "Predictive glucose alerts, automated insulin delivery, and AI-driven insights: what's working today? We weigh the real benefits against the limits, and explain why AI should support clinical judgment, not replace it.",
+      "AI is already used in diabetes prediction, prevention, screening, diagnosis, and treatment, but it is still under construction. We weigh the positives of current AI use against its risks.",
     longDescription:
-      "Artificial intelligence already plays a role in diabetes care, from predictive glucose alerts to automated insulin delivery systems and apps that surface patterns in personal data. In this episode we separate real, present-day benefits from hype. We examine the limits too: bias in training data that may not represent every population, a lack of integration with clinical workflows, and a regulatory landscape that is still evolving. Throughout, we return to one principle: AI should support, not replace, the judgment of clinicians and the lived expertise of patients.",
+      "Artificial intelligence is already part of diabetes management, from prediction and prevention to screening, diagnosis, and treatment, but it is still under construction. In this discussion with a co-host, we look at the positives and the risks of current AI use: data quality control, poor technology design, privacy concerns, lack of clinical integration, and laws that are still being established. Throughout, we ask how to balance the benefits of AI with an awareness of its flaws.",
     keyQuestions: [
-      "Where is AI already used in diabetes care today?",
-      "What are the real benefits of predictive alerts and automated insulin delivery?",
-      "How can bias in training data affect different patient groups?",
-      "Why should AI support rather than replace clinical judgment?"
+      "How is AI used today in diabetes prediction, prevention, screening, diagnosis, and treatment?",
+      "What risks come with current AI use, from data quality to privacy?",
+      "Why are clinical integration and related laws still a challenge?",
+      "How can we balance the benefits of AI usage with being aware of its flaws?"
     ],
     guests: [
       "Endocrinologist",
@@ -132,17 +132,17 @@ window.EPISODES = [
     id: "episode-4",
     number: 4,
     host: "Eliza Pierre",
-    title: "Who Sees My Health Data?",
+    title: "My Body, Whose Data?",
     topic: "privacy",
     description:
-      "What do health apps and devices collect, who can access it, and how might it be shared or sold? We cover the ethics, consent, and practical steps for protecting your data.",
+      "Personal health data, digital surveillance, informed consent, patient privacy, and bodily autonomy in diabetes management. Who controls the data your diabetes tools collect?",
     longDescription:
-      "Every glucose reading, meal log, and dose record creates personal health information. This episode looks at what diabetes apps and devices collect, who can see that data, and how it may be shared with third parties or sold. We explore the ethical questions around patient consent, the gaps between what privacy policies say and what users understand, and how protections differ depending on who holds the data. We close with practical tips listeners can use to review permissions and protect their information.",
+      "Through a hypothetical case of a patient using a diabetes management app, this episode explores personal health data, digital surveillance, informed consent, patient privacy, and bodily autonomy. A research-based discussion follows on how information is collected, stored, and shared through digital healthcare tools, closing with practical precautions. Humanizing AI requires respecting people's autonomy and control over their personal health information.",
     keyQuestions: [
-      "What personal health information do apps and devices collect?",
-      "Who can access that data, and how might it be shared or sold?",
-      "What does meaningful patient consent look like?",
-      "What practical steps can people take to protect their data?"
+      "Who controls personal health data?",
+      "How is information collected, stored, and shared through digital healthcare tools?",
+      "Does digital self-monitoring empower patients or create new forms of surveillance and responsibility?",
+      "What practical precautions can patients take to protect their data?"
     ],
     guests: [
       "Health privacy and ethics specialist",
@@ -168,14 +168,14 @@ window.EPISODES = [
     title: "Who Gets Left Out?",
     topic: "access",
     description:
-      "Seniors, people with limited internet access, low-income or underinsured patients, and people whose languages aren't supported can all be left behind. How do we keep affordability and accessibility at the forefront as AI advances?",
+      "Intersectional inequalities in digital healthcare: gender, class, race, age, disability, caregiving responsibilities, limited internet access, and language barriers. Who benefits, and whose needs are overlooked?",
     longDescription:
-      "Digital health promises better care, but not everyone gets the same access. This episode focuses on the people most likely to be left out: older adults, people with limited or no internet access, low-income and underinsured patients, and people whose languages are not supported by apps and devices. We discuss cost, usability, and digital literacy barriers, and ask how designers, clinicians, and policymakers can keep affordability and accessibility at the forefront as AI advances. We also point listeners toward resources that can help.",
+      "Digital healthcare does not reach everyone equally. Using comparative hypothetical cases, this episode looks at intersectional inequalities shaped by gender, class, race, age, disability, caregiving responsibilities, limited internet access, and language barriers. A research-based intersectional feminist discussion follows, with practical recommendations for more inclusive digital healthcare. Humanizing AI begins with recognizing the humans that technology leaves behind.",
     keyQuestions: [
-      "Which groups are most at risk of being left behind by digital health tools?",
-      "How do cost, connectivity, and language create barriers?",
-      "How can affordability and accessibility stay central as AI advances?",
-      "What resources are available to help close the gap?"
+      "Who benefits from digital healthcare?",
+      "Whose needs are overlooked?",
+      "How do existing social inequalities shape access to digital technologies?",
+      "How can gender bias and digital exclusion be addressed?"
     ],
     guests: [
       "Community health worker",
@@ -198,17 +198,17 @@ window.EPISODES = [
     id: "episode-6",
     number: 6,
     host: "Heather Christensen",
-    title: "Keeping Care Human: Connection in a Digital World",
+    title: "What Technology Cannot Provide",
     topic: "connection",
     description:
-      "Telehealth visits, patient portals, and remote monitoring change how patients and care teams connect. How do we keep empathy, trust, and real conversation at the heart of care?",
+      "Healthcare tools and technology enhance the quality and efficiency of healthcare; they do not provide it. Can technology replace human care?",
     longDescription:
-      "Digital tools can bring care teams closer: a quick portal message, a shared glucose report, or a video visit from home. They can also make care feel distant, rushed, or automated. In this episode we explore how technology is reshaping the relationship between people living with diabetes and the clinicians, educators, and loved ones who support them. We talk about what makes a digital interaction feel caring, how to avoid feeling like 'just a number', and why listening and trust still matter most.",
+      "In a conversation between specialists and healthcare practitioners, this episode asks whether technology can replace human care. Health apps can provide evidence-based content, accurate information, and security certifications, but they lack the cultural influences on trust formation, empathy, data interpretation, and care options that people bring. We explore how attachment between healthcare apps, patients, and healthcare professionals can be fostered through trust (competence, integrity, and benevolence) and through positive experiences and personalization. The bottom line: healthcare tools and technology enhance the quality and efficiency of healthcare; they do not provide it.",
     keyQuestions: [
-      "How do telehealth and remote monitoring change the patient–clinician relationship?",
-      "What makes a digital interaction feel caring rather than automated?",
-      "How can families and peer communities use technology to offer support?",
-      "How do we make sure people never feel like 'just a number'?"
+      "Can technology replace human care?",
+      "What do health apps provide, and what do they lack?",
+      "How can trust between apps, patients, and healthcare professionals be built?",
+      "Why do empathy, cultural context, and care options still depend on people?"
     ],
     guests: [
       "Primary care physician",
@@ -231,17 +231,17 @@ window.EPISODES = [
     id: "episode-7",
     number: 7,
     host: "Sarah Cote",
-    title: "What Comes Next? The Future of Diabetes Care",
+    title: "Before You Download a Diabetes App",
     topic: "future",
     description:
-      "Smarter sensors, connected insulin pens, and AI health coaches are on the horizon. We look ahead with hope and caution, and ask what a more human future of diabetes care could look like.",
+      "A five-question checklist for choosing digital diabetes tools: is the app trustworthy, accessible, affordable, private, and medically appropriate?",
     longDescription:
-      "To close the series, we look toward the future. Researchers and companies are working on smarter sensors, connected insulin pens, more automated insulin delivery, and AI tools that coach and personalize care. In this episode we separate realistic near-term changes from long-term possibilities, and we revisit the themes of the whole series: behavior, usefulness, AI, privacy, equity, and human connection. What should patients, clinicians, designers, and policymakers do now so that tomorrow's tools are safe, fair, and genuinely helpful?",
+      "In a conversation between specialists and healthcare practitioners, this episode offers practical and ethical guidelines for choosing digital diabetes management tools, built around a five-question checklist: is the app trustworthy, accessible, affordable, private, and medically appropriate? We connect the checklist to research. A review of 14 studies using the Technology Acceptance Model found that usefulness and ease of use help explain whether people accept health apps, that trust and digital literacy also matter, and that app-related factors were the strongest predictors. A diabetes app only helps if people can use it and trust it enough to keep using it. As diabetes care becomes more technology based, we ask who gets left behind and what the risks are of relying on it.",
     keyQuestions: [
-      "Which emerging diabetes technologies are closest to everyday use?",
-      "How might AI coaching and personalization change self-management?",
-      "What safeguards are needed as care becomes more automated?",
-      "What would a truly human-centered future of diabetes care look like?"
+      "Is the diabetes app trustworthy, accessible, affordable, private, and medically appropriate?",
+      "Why do usefulness and ease of use shape whether people keep using an app?",
+      "How do trust and digital literacy affect who benefits from diabetes apps?",
+      "Who gets left behind as diabetes care becomes more technology based?"
     ],
     guests: [
       "Biomedical engineering researcher",
